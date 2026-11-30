@@ -12,32 +12,33 @@ export const site = {
   // PLATZHALTER: Adresse der fertigen Website
   url: "https://example.com",
 
-  // PLATZHALTER: Ort und Einsatzradius
-  city: "Musterstadt",
+  city: "Bodenheim",
+  // PLATZHALTER: Einsatzradius und Orte bitte bestätigen (Vorschlag: Nachbarorte von Bodenheim)
   radiusKm: 50,
   towns: [
-    "Musterstadt",
-    "Musterdorf",
-    "Beispielhausen",
-    "Musterberg",
-    "Musterfeld",
-    "Beispieltal",
-    "Mustersee",
-    "Beispielheim",
+    "Bodenheim",
+    "Mainz",
+    "Nackenheim",
+    "Laubenheim",
+    "Gau-Bischofsheim",
+    "Harxheim",
+    "Lörzweiler",
+    "Nierstein",
+    "Oppenheim",
   ],
 
-  // PLATZHALTER: Telefonnummer (Anzeige und Wählformat)
-  phoneDisplay: "0123 456 78 90",
-  phoneHref: "+491234567890",
+  phoneDisplay: "0176 62878366",
+  phoneHref: "+4917662878366",
 
-  // PLATZHALTER: WhatsApp-Nummer im Format 49123..., leer lassen ("") blendet den Knopf aus
-  whatsapp: "491234567890",
+  // PLATZHALTER: Bitte bestätigen, dass diese Nummer WhatsApp hat. Leer lassen ("") blendet den Knopf aus
+  whatsapp: "4917662878366",
 
-  // PLATZHALTER: Kontakt und Anschrift
+  // PLATZHALTER: E-Mail und Inhaber
   email: "info@example.com",
   owner: "Vorname Nachname",
-  street: "Musterstraße 1",
-  zip: "12345",
+
+  street: "Am Kümmerling 41a",
+  zip: "55294",
 
   // PLATZHALTER: Bitte bestätigen, dass der Notdienst wirklich rund um die Uhr besetzt ist
   open24h: true,
