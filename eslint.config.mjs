@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // the 2D animation studio is a separate tool, not part of the site
+    "aitrends-2d-studio/**",
   ]),
 ]);
 

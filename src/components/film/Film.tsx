@@ -132,7 +132,7 @@ export function Film() {
               sicher ans Ziel.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <a href={telLink} className="btn btn-amber">
+              <a href={telLink} className="btn btn-signal">
                 <PhoneIcon className="h-4.5 w-4.5" />
                 <span className="tabular-nums">{site.phoneDisplay}</span>
               </a>
@@ -156,13 +156,13 @@ export function Film() {
           {chapters.map((chapter, i) => (
             <li key={chapter.title} data-caption className="film-caption film-chapter">
               <div className="wrap">
-                <p className="label text-amber">
+                <p className="label text-signal">
                   Schritt {i + 1} von {chapters.length}
                 </p>
                 <h2 className="text-h2 mt-3 max-w-[16ch]">{chapter.title}</h2>
                 <p className="text-lead mt-4 max-w-[30rem] text-paper/80">{chapter.text}</p>
                 {i === chapters.length - 1 ? (
-                  <a href={telLink} className="btn btn-amber mt-7">
+                  <a href={telLink} className="btn btn-signal mt-7">
                     <PhoneIcon className="h-4.5 w-4.5" />
                     <span className="tabular-nums">{site.phoneDisplay}</span>
                   </a>

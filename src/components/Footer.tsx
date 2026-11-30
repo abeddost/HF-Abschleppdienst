@@ -3,16 +3,16 @@ import { site, telLink } from "@/lib/site";
 
 export function Footer() {
   return (
-    <footer className="bg-night text-paper">
+    <footer className="site-footer overflow-hidden bg-navy-deep text-paper">
       <div className="wrap py-14 md:py-16">
         <div className="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]">
           <div>
-            <p className="text-h3 font-display">
-              <span className="text-amber">{site.mark}</span> {site.word}
+            <p className="text-h3 max-w-[18ch] font-display">
+              Abschleppen, Pannenhilfe, Bergung.
             </p>
             <p className="text-body mt-3 max-w-[26rem] text-paper/70">
-              Abschleppdienst, Pannenhilfe und Bergung in {site.city} und
-              Umgebung.
+              Ihr Abschleppdienst in {site.city} und Umgebung. Ein Anruf
+              genügt, wir kümmern uns um den Rest.
             </p>
           </div>
 
@@ -25,12 +25,12 @@ export function Footer() {
                 {site.zip} {site.city}
               </p>
               <p className="mt-3">
-                <a href={telLink} className="tabular-nums hover:text-amber">
+                <a href={telLink} className="tabular-nums hover:text-signal">
                   {site.phoneDisplay}
                 </a>
               </p>
               <p>
-                <a href={`mailto:${site.email}`} className="hover:text-amber">
+                <a href={`mailto:${site.email}`} className="hover:text-signal">
                   {site.email}
                 </a>
               </p>
@@ -41,27 +41,27 @@ export function Footer() {
             <h2 className="label font-sans text-paper/60">Seiten</h2>
             <ul className="text-body mt-3 text-paper/85">
               <li>
-                <Link href="/#leistungen" className="hover:text-amber">
+                <Link href="/#leistungen" className="hover:text-signal">
                   Leistungen
                 </Link>
               </li>
               <li>
-                <Link href="/#einsatzgebiet" className="hover:text-amber">
+                <Link href="/#einsatzgebiet" className="hover:text-signal">
                   Einsatzgebiet
                 </Link>
               </li>
               <li>
-                <Link href="/#fragen" className="hover:text-amber">
+                <Link href="/#fragen" className="hover:text-signal">
                   Fragen
                 </Link>
               </li>
               <li className="mt-3">
-                <Link href="/impressum" className="hover:text-amber">
+                <Link href="/impressum" className="hover:text-signal">
                   Impressum
                 </Link>
               </li>
               <li>
-                <Link href="/datenschutz" className="hover:text-amber">
+                <Link href="/datenschutz" className="hover:text-signal">
                   Datenschutz
                 </Link>
               </li>
@@ -73,6 +73,9 @@ export function Footer() {
           © 2026 {site.name}
         </p>
       </div>
+      <p className="footer-mark" aria-hidden="true">
+        <span className="text-signal">{site.mark}</span> {site.word}
+      </p>
     </footer>
   );
 }

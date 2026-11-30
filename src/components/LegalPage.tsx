@@ -10,17 +10,17 @@ export function LegalPage({
   children: ReactNode;
 }) {
   return (
-    <div className="bg-night">
+    <div className="light bg-paper text-navy">
       <div className="wrap pb-24 pt-32 md:pb-32 md:pt-40">
         <h1 className="text-h2">{title}</h1>
 
-        <p className="text-body measure mt-8 rounded-2xl border border-amber/60 bg-amber/10 p-5 font-medium">
+        <p className="text-body measure mt-8 rounded-2xl border border-signal bg-signal/20 p-5 font-medium">
           Platzhalter: Diese Seite enthält noch keinen gültigen Rechtstext. Vor
           dem Livegang müssen die echten Angaben eingesetzt und der Text
           rechtlich geprüft werden.
         </p>
 
-        <div className="text-body measure mt-12 space-y-10 text-paper/85 [&_h2]:mb-3 [&_h2]:text-h3 [&_h2]:text-paper [&_p+p]:mt-3">
+        <div className="text-body measure mt-12 space-y-10 text-navy/85 [&_h2]:mb-3 [&_h2]:text-h3 [&_h2]:text-navy [&_p+p]:mt-3">
           {children}
         </div>
 

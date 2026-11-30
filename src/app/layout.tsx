@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
 import { Effects } from "@/components/Effects";
 import { Footer } from "@/components/Footer";
+import { CallBar } from "@/components/CallBar";
 import { Header } from "@/components/Header";
 import { site } from "@/lib/site";
 import "./globals.css";
@@ -39,6 +40,7 @@ export const metadata: Metadata = {
     description,
     url: "/",
   },
+  twitter: { card: "summary_large_image" },
   formatDetection: { telephone: false },
 };
 
@@ -52,7 +54,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-svh flex-col">
         <a
           href="#inhalt"
-          className="sr-only z-[60] rounded-full bg-amber px-4 py-3 font-semibold text-night focus:not-sr-only focus:fixed focus:left-3 focus:top-3"
+          className="sr-only z-[60] rounded-full bg-signal px-4 py-3 font-semibold text-navy focus:not-sr-only focus:fixed focus:left-3 focus:top-3"
         >
           Zum Inhalt springen
         </a>
@@ -62,6 +64,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Footer />
+        <CallBar />
       </body>
     </html>
   );

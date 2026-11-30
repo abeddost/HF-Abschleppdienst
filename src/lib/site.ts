@@ -9,8 +9,14 @@ export const site = {
   mark: "HF",
   word: "Abschleppdienst",
 
-  // PLATZHALTER: Adresse der fertigen Website
-  url: "https://example.com",
+  // PLATZHALTER: Adresse der fertigen Website als NEXT_PUBLIC_SITE_URL setzen
+  // (z. B. https://hf-abschleppdienst.de). Bis dahin: die Vercel-Produktionsadresse,
+  // lokal localhost. Link-Vorschauen (WhatsApp, Google) brauchen die echte Adresse.
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "http://localhost:3000"),
 
   city: "Bodenheim",
   // PLATZHALTER: Einsatzradius und Orte bitte bestätigen (Vorschlag: Nachbarorte von Bodenheim)
@@ -56,26 +62,42 @@ export const whatsappLink = site.whatsapp
 export const services = [
   {
     title: "Abschleppdienst",
+    icon: "tow",
     text: "Ihr Fahrzeug fährt nicht mehr? Wir laden es auf und bringen es in die Werkstatt Ihrer Wahl, zu Ihnen nach Hause oder an jeden anderen Wunschort.",
   },
   {
     title: "Pannenhilfe",
+    icon: "wrench",
+    image: "/media/leistung-pannenhilfe.webp",
+    imageAlt: "Pannenhelfer in Warnkleidung leuchtet nachts im Regen mit der Taschenlampe in den offenen Motorraum eines weißen Autos, dahinter der gelbe Abschleppwagen.",
     text: "Oft geht es auch ohne Abschleppen weiter. Wir kommen zu Ihnen und versuchen, Ihr Auto direkt vor Ort wieder flottzumachen.",
   },
   {
     title: "Unfallbergung",
+    icon: "warning",
+    image: "/media/leistung-unfallbergung.webp",
+    imageAlt: "Unfallwagen an der Leitplanke im Regen, davor ein Warndreieck, auf der Straße der gelbe Abschleppwagen mit Warnlicht.",
     text: "Nach einem Unfall bergen wir Ihr Fahrzeug sicher und transportieren es ab. Sie kümmern sich um sich, wir kümmern uns um das Auto.",
   },
   {
     title: "Starthilfe",
+    icon: "battery",
+    image: "/media/leistung-starthilfe.webp",
+    imageAlt: "Nahaufnahme: Eine Hand im Arbeitshandschuh setzt die Starthilfeklemme an die Autobatterie, im Hintergrund das Warnlicht des Abschleppwagens.",
     text: "Batterie leer? Wir geben Starthilfe und sagen Ihnen ehrlich, ob die Batterie noch zu retten ist.",
   },
   {
     title: "Reifenpanne",
+    icon: "tire",
+    image: "/media/leistung-reifenpanne.webp",
+    imageAlt: "Pannenhelfer kniet nachts im Regen am aufgebockten Auto und setzt das Ersatzrad ein.",
     text: "Platter Reifen und kein Ersatzrad? Wir wechseln das Rad vor Ort oder bringen Ihr Fahrzeug zum nächsten Reifenhändler.",
   },
   {
     title: "Fahrzeugtransport",
+    icon: "transport",
+    image: "/media/leistung-transport.webp",
+    imageAlt: "Gelber Abschleppwagen transportiert in der Abenddämmerung einen festgezurrten Oldtimer.",
     text: "Oldtimer, Motorrad oder abgemeldetes Fahrzeug: Wir überführen es sicher verzurrt von A nach B.",
   },
 ] as const;
@@ -83,18 +105,26 @@ export const services = [
 export const steps = [
   {
     title: "Anrufen",
+    media: "/media/ablauf-1-anrufen",
+    mediaAlt: "Animation: Eine Person steht nachts neben ihrem liegen gebliebenen Auto mit offener Motorhaube und Warnblinker und telefoniert.",
     text: "Ein Anruf genügt. Sagen Sie uns kurz, was passiert ist und um welches Fahrzeug es geht.",
   },
   {
     title: "Standort durchgeben",
+    media: "/media/ablauf-2-standort",
+    mediaAlt: "Animation: Auf einem Smartphone fällt eine gelbe Stecknadel auf die Karte, darunter erscheint „Standort gesendet“.",
     text: "Nennen Sie uns Straße oder Autobahnkilometer, oder schicken Sie Ihren Standort einfach per WhatsApp.",
   },
   {
     title: "Wir fahren los",
+    media: "/media/ablauf-3-anfahrt",
+    mediaAlt: "Animation: Der gelbe HF-Abschleppwagen fährt nachts mit Warnleuchte über die Landstraße.",
     text: "Sie erfahren am Telefon, wann wir bei Ihnen sind und was der Einsatz kostet. Dann machen wir uns auf den Weg.",
   },
   {
     title: "Sicher ans Ziel",
+    media: "/media/ablauf-4-ziel",
+    mediaAlt: "Animation: Fahrer und Kunde geben sich am Morgen vor der Werkstatt die Hand, das Auto steht sicher in der Halle.",
     text: "Wir laden Ihr Fahrzeug auf und bringen es in die Werkstatt, nach Hause oder an Ihren Wunschort.",
   },
 ] as const;

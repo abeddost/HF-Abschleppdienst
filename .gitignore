@@ -39,3 +39,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# 2D animation studio (renders the website animations; not part of the site)
+/aitrends-2d-studio/*
+# keep the website's animation project (scenes + export script) so the media can be re-rendered
+!/aitrends-2d-studio/projects/
+/aitrends-2d-studio/projects/*
+!/aitrends-2d-studio/projects/hf-website/
+/aitrends-2d-studio/projects/hf-website/build/
+/aitrends-2d-studio/projects/hf-website/out/

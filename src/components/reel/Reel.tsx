@@ -5,27 +5,22 @@ import { site, telLink, whatsappLink } from "@/lib/site";
 import { PhoneIcon, PinIcon } from "../Icons";
 
 /*
- * The film: two generated clips, cut into still frames (public/film) and
- * played forwards and backwards by the scroll position.
+ * The film: one clip (footage/hf_20261130_…mp4, 10 s at 25 fps), every second
+ * frame saved as a still (public/hero: d = 1440 px for wide screens, m = 768 px
+ * for phones), played forwards and backwards by the scroll position.
  */
-const FRAMES = 302; // all frames, clip 1 then clip 2
-const CUT = 151; // first frame of clip 2
-const CUT_P = CUT / (FRAMES - 1);
+const FRAMES = 125; // every second frame of the clip
 
 const frameUrl = (set: "d" | "m", i: number) =>
-  `/film/${set}/${String(i + 1).padStart(3, "0")}.webp`;
+  `/hero/${set}/${String(i + 1).padStart(3, "0")}.webp`;
 
 /** Where the subject is in the picture (0 left, 1 right), by film progress.
  *  Only matters where the picture is cropped at the sides. */
 const FOCUS: [number, number][] = [
-  [0, 0.37],
-  [0.265, 0.38],
-  [0.33, 0.595],
-  [0.499, 0.595],
-  [0.5, 0.43],
-  [0.666, 0.43],
-  [0.733, 0.55],
-  [1, 0.57],
+  [0, 0.74], // the truck passes close by on the right
+  [0.25, 0.7],
+  [0.45, 0.62], // it pulls in behind the broken-down car
+  [1, 0.6],
 ];
 
 function focusAt(p: number) {
@@ -37,13 +32,10 @@ function focusAt(p: number) {
   return FOCUS[FOCUS.length - 1][1];
 }
 
-/** When each block of words is on screen: [fade in from, fully in, fully in until, gone] */
+/** When each block of words is on screen: [fade in from, fully in, fully in until, gone].
+ *  The headline and the call buttons stay for the whole film. */
 const CAPTIONS: readonly (readonly [number, number, number, number])[] = [
-  [-1, -0.5, 0.07, 0.11],
-  [0.13, 0.16, 0.22, 0.25],
-  [0.28, 0.31, 0.45, 0.485],
-  [0.515, 0.545, 0.66, 0.7],
-  [0.74, 0.78, 2, 3],
+  [-1, -0.5, 2, 3],
 ];
 
 function opacityAt(p: number, [a, b, c, d]: readonly number[]) {
@@ -52,25 +44,6 @@ function opacityAt(p: number, [a, b, c, d]: readonly number[]) {
   if (p > c) return 1 - (p - c) / (d - c);
   return 1;
 }
-
-const chapters = [
-  {
-    title: "Ein Anruf genügt.",
-    text: "Sagen Sie uns, wo Sie stehen und was passiert ist. Wir machen uns auf den Weg.",
-  },
-  {
-    title: "Wir kommen zu Ihnen.",
-    text: "In der Stadt, auf der Landstraße oder auf der Autobahn: Wir finden Sie.",
-  },
-  {
-    title: "Schonend verladen.",
-    text: "Ihr Fahrzeug wird vorsichtig auf die Ladefläche gezogen und sicher verzurrt.",
-  },
-  {
-    title: "Sicher ans Ziel.",
-    text: "Wir bringen es in Ihre Werkstatt, zu Ihnen nach Hause oder an Ihren Wunschort.",
-  },
-];
 
 function useMedia(query: string) {
   return useSyncExternalStore(
@@ -100,7 +73,6 @@ export function Reel() {
     const captions = Array.from(el.querySelectorAll<HTMLElement>("[data-caption]"));
     const bar = el.querySelector<HTMLElement>("[data-bar]");
     const hint = el.querySelector<HTMLElement>("[data-hint]");
-    const dip = el.querySelector<HTMLElement>("[data-dip]");
 
     /* ---- frames: the first one at once, then coarse to fine, so the film
             can be scrubbed long before every frame has arrived ---- */
@@ -135,13 +107,11 @@ export function Reel() {
     };
     for (let k = 0; k < 6; k++) pump();
 
-    /** nearest frame that has arrived, without crossing the cut between clips */
+    /** nearest frame that has arrived */
     const nearest = (i: number) => {
-      const lo = i < CUT ? 0 : CUT;
-      const hi = i < CUT ? CUT - 1 : FRAMES - 1;
-      for (let d = 0; d <= hi - lo; d++) {
-        if (i - d >= lo && loaded[i - d]) return i - d;
-        if (i + d <= hi && loaded[i + d]) return i + d;
+      for (let d = 0; d < FRAMES; d++) {
+        if (i - d >= 0 && loaded[i - d]) return i - d;
+        if (i + d < FRAMES && loaded[i + d]) return i + d;
       }
       return -1;
     };
@@ -196,12 +166,11 @@ export function Reel() {
       const i1 = Math.min(FRAMES - 1, i0 + 1);
       const mix = exact - i0;
       const focus = focusAt(p);
-      const sameClip = i0 < CUT === i1 < CUT;
-      if (loaded[i0] && loaded[i1] && sameClip) {
+      if (loaded[i0] && loaded[i1]) {
         paint(images[i0]!, focus, 1);
         if (mix > 0.02) paint(images[i1]!, focus, mix);
       } else {
-        const n = nearest(mix > 0.5 && sameClip ? i1 : i0);
+        const n = nearest(mix > 0.5 ? i1 : i0);
         if (n >= 0) paint(images[n]!, focus, 1);
       }
       if (!cv.dataset.ready && loaded[0]) cv.dataset.ready = "1";
@@ -215,8 +184,6 @@ export function Reel() {
       });
       if (bar) bar.style.transform = `scaleX(${p})`;
       if (hint) hint.style.opacity = String(Math.max(0, 1 - p * 30));
-      // a short dip to dark hides the cut between the two clips
-      if (dip) dip.style.opacity = String(Math.max(0, 1 - Math.abs(p - CUT_P) / 0.014));
     };
 
     const onScroll = () => measure();
@@ -252,14 +219,15 @@ export function Reel() {
             <source media="(max-width: 820px)" srcSet={frameUrl("m", 0)} />
             <img
               src={frameUrl("d", 0)}
-              alt="Gelber Abschleppwagen mit eingeschaltetem Warnlicht auf einer Landstraße bei Nacht"
+              width={1440}
+              height={810}
+              alt="Gelber Abschleppwagen mit eingeschaltetem Warnlicht fährt bei Regen auf einer Landstraße am Waldrand an ein liegen gebliebenes Auto heran"
               className="reel-poster"
               fetchPriority="high"
               decoding="async"
             />
           </picture>
           <canvas ref={canvas} className="reel-canvas" aria-hidden="true" />
-          <div data-dip className="reel-dip" aria-hidden="true" />
         </div>
         <div className="reel-shade" aria-hidden="true" />
 
@@ -286,7 +254,7 @@ export function Reel() {
                 </span>
               </p>
               <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-                <a href={telLink} className="btn btn-amber">
+                <a href={telLink} className="btn btn-signal">
                   <PhoneIcon className="h-4.5 w-4.5" />
                   <span className="tabular-nums">{site.phoneDisplay}</span>
                 </a>
@@ -305,27 +273,6 @@ export function Reel() {
             </div>
           </div>
         </div>
-
-        {/* the four moments */}
-        <ol className="reel-chapters">
-          {chapters.map((chapter, i) => (
-            <li key={chapter.title} data-caption className="reel-caption reel-chapter">
-              <div className="wrap">
-                <p className="label text-amber">
-                  Schritt {i + 1} von {chapters.length}
-                </p>
-                <h2 className="text-h2 mt-3 max-w-[16ch]">{chapter.title}</h2>
-                <p className="text-lead mt-3 max-w-[30rem] text-paper/85">{chapter.text}</p>
-                {i === chapters.length - 1 ? (
-                  <a href={telLink} className="btn btn-amber mt-6">
-                    <PhoneIcon className="h-4.5 w-4.5" />
-                    <span className="tabular-nums">{site.phoneDisplay}</span>
-                  </a>
-                ) : null}
-              </div>
-            </li>
-          ))}
-        </ol>
 
         <p data-hint className="film-hint label" aria-hidden="true">
           Scrollen

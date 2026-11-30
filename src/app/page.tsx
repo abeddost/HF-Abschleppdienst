@@ -1,5 +1,5 @@
 import { Reel } from "@/components/reel/Reel";
-import { Area, CallCta, Faq, Services } from "@/components/Sections";
+import { Area, CallCta, Faq, Services, Steps } from "@/components/Sections";
 import { faqs, services, site } from "@/lib/site";
 
 const jsonLd = [
@@ -66,6 +66,7 @@ export default function Home() {
         }}
       />
       <Reel />
+      <Steps />
       <Services />
       <Area />
       <Faq />

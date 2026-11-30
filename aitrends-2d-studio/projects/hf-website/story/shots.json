@@ -1,0 +1,17 @@
+{
+ "title": "HF Abschleppdienst Website",
+ "duration": 38,
+ "shots": [
+  {"id": "a1", "start": 0,  "end": 7,  "line": "", "scene": "Ablauf 1 Anrufen: customer by broken-down car at night, phone to ear, hazards blinking, warning triangle", "set": "road", "params": {"loop": 6}},
+  {"id": "a2", "start": 7,  "end": 14, "line": "", "scene": "Ablauf 2 Standort: phone insert, location pin drops on a map, 'Standort gesendet'", "set": "phone", "params": {"loop": 6}},
+  {"id": "a3", "start": 14, "end": 21, "line": "", "scene": "Ablauf 3 Wir fahren los: HF tow truck drives through the night, beacon flashing", "set": "road", "params": {"loop": 6}},
+  {"id": "a4", "start": 21, "end": 28, "line": "", "scene": "Ablauf 4 Sicher ans Ziel: truck with the car arrives at the workshop at dawn, customer happy", "set": "workshop", "params": {"loop": 6}},
+  {"id": "p1", "start": 28, "end": 30, "line": "", "scene": "Pannenhilfe: driver with flashlight under the open hood", "set": "road"},
+  {"id": "p2", "start": 30, "end": 32, "line": "", "scene": "Unfallbergung: winch cable from truck to a car at the guardrail, rain", "set": "road"},
+  {"id": "p3", "start": 32, "end": 34, "line": "", "scene": "Starthilfe: jumper cables between truck and car, spark", "set": "road"},
+  {"id": "p4", "start": 34, "end": 36, "line": "", "scene": "Reifenpanne: car on a jack, driver kneels at the wheel", "set": "road"},
+  {"id": "p5", "start": 36, "end": 38, "line": "", "scene": "Fahrzeugtransport: classic car strapped on the flatbed at dusk", "set": "road"}
+ ],
+ "music": [],
+ "sfx": []
+}
