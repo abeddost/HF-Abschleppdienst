@@ -1,26 +1,562 @@
 @import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@import "lenis/dist/lenis.css";
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-night: #06080d;
+  --color-deep: #0c0f17;
+  --color-paper: #f2efe8;
+  --color-amber: #ffbf2e;
+
+  --font-display: var(--font-display-face), "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-body-face), system-ui, sans-serif;
+
+  /*
+   * The type scale. Every size on the site comes from this list.
+   * Each step is fluid between a 390px phone and a 1440px desktop and is
+   * written as rem + vw, so it still grows when a visitor zooms the page.
+   *
+   *            phone  desktop
+   *   h1         40      80    the opening headline and the phone number
+   *   h2         30      48    one headline per section or film moment
+   *   h3         22      28    titles inside a section
+   *   lead       18      20    intro paragraphs, questions
+   *   body       16      17    everything people read
+   *   small      14      14    footer and meta
+   *   label      13      13    small labels
+   */
+  --text-h1: clamp(2.5rem, 1.571rem + 3.81vw, 5rem);
+  --text-h1--line-height: 1;
+  --text-h1--letter-spacing: -0.035em;
+  --text-h1--font-weight: 500;
+
+  --text-h2: clamp(1.875rem, 1.457rem + 1.714vw, 3rem);
+  --text-h2--line-height: 1.06;
+  --text-h2--letter-spacing: -0.028em;
+  --text-h2--font-weight: 500;
+
+  --text-h3: clamp(1.375rem, 1.236rem + 0.571vw, 1.75rem);
+  --text-h3--line-height: 1.15;
+  --text-h3--letter-spacing: -0.018em;
+  --text-h3--font-weight: 500;
+
+  --text-lead: clamp(1.125rem, 1.079rem + 0.19vw, 1.25rem);
+  --text-lead--line-height: 1.5;
+
+  --text-body: clamp(1rem, 0.977rem + 0.095vw, 1.0625rem);
+  --text-body--line-height: 1.6;
+
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.4;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--color-night);
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-night);
+  color: var(--color-paper);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+::selection {
+  background: var(--color-amber);
+  color: var(--color-night);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-amber);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+section[id] {
+  scroll-margin-top: 4.5rem;
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 82rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .wrap {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  .measure {
+    max-width: 60ch;
+  }
+
+  .label {
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    font-weight: 500;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 3.25rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 999px;
+    font-size: var(--text-body);
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease,
+      border-color 0.25s ease,
+      transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .btn:active {
+    transform: scale(0.98);
+  }
+  .btn-amber {
+    background: var(--color-amber);
+    color: var(--color-night);
+  }
+  .btn-amber:hover {
+    background: var(--color-paper);
+  }
+  .btn-glass {
+    border: 1px solid color-mix(in srgb, var(--color-paper) 30%, transparent);
+    background: color-mix(in srgb, var(--color-night) 45%, transparent);
+    backdrop-filter: blur(10px);
+    color: var(--color-paper);
+  }
+  .btn-glass:hover {
+    border-color: var(--color-paper);
+    background: var(--color-paper);
+    color: var(--color-night);
+  }
+
+  .card {
+    border: 1px solid color-mix(in srgb, var(--color-paper) 12%, transparent);
+    border-radius: 1.125rem;
+    background: color-mix(in srgb, var(--color-paper) 3.5%, transparent);
+  }
+}
+
+/* ---------- Status dot ---------- */
+.dot {
+  position: relative;
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--color-amber);
+  flex: none;
+}
+.dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+}
+
+/* ---------- The film ---------- */
+.film {
+  position: relative;
+  height: 700svh;
+}
+.film-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  /* a still night sky, shown until the scene has loaded (and if it cannot) */
+  background:
+    radial-gradient(120% 60% at 70% 100%, #1a2238 0%, transparent 60%),
+    linear-gradient(180deg, #060a18 0%, #152240 62%, #12151c 62.2%, #0a0d12 100%);
+}
+.film-canvas {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+.film-canvas.is-ready {
+  opacity: 1;
+}
+/* darkens the side the words stand on */
+.film-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgb(4 6 12 / 0.78) 0%, transparent 34%),
+    linear-gradient(0deg, rgb(4 6 12 / 0.86) 0%, rgb(4 6 12 / 0.4) 30%, transparent 52%);
+}
+@media (min-width: 1024px) {
+  .film-shade {
+    background:
+      linear-gradient(90deg, rgb(4 6 12 / 0.8) 0%, rgb(4 6 12 / 0.45) 34%, transparent 60%),
+      linear-gradient(0deg, rgb(4 6 12 / 0.55) 0%, transparent 30%);
+  }
+}
+
+.film-caption {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+.film-caption > .wrap > * {
+  pointer-events: auto;
+}
+.film-hero {
+  align-items: flex-start;
+  padding-top: 6.25rem;
+}
+.film-chapter {
+  align-items: flex-end;
+  padding-bottom: 4.5rem;
+  opacity: 0;
+  visibility: hidden;
+}
+@media (min-width: 1024px) {
+  .film-hero {
+    align-items: center;
+    padding-top: 2rem;
+  }
+  .film-chapter {
+    align-items: center;
+    padding-bottom: 0;
+  }
+}
+
+.film-hint {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 1.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: color-mix(in srgb, var(--color-paper) 70%, transparent);
+}
+@media (min-width: 768px) {
+  .film-hint {
+    right: 2.5rem;
+  }
+}
+.film-hint-line {
+  display: block;
+  width: 1px;
+  height: 2.5rem;
+  background: currentColor;
+  transform-origin: top;
+}
+.film-progress {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 3px;
+  background: color-mix(in srgb, var(--color-paper) 12%, transparent);
+}
+.film-progress-bar {
+  height: 100%;
+  background: var(--color-amber);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* ---------- Call section: the dawn the film ends in ---------- */
+.dawn {
+  background: linear-gradient(
+    180deg,
+    var(--color-night) 0%,
+    #141c38 46%,
+    #4b4762 74%,
+    #c9785a 92%,
+    #f39a55 100%
+  );
+}
+
+/* ---------- FAQ ---------- */
+.faq summary {
+  list-style: none;
+  cursor: pointer;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq .faq-icon {
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.faq details[open] .faq-icon {
+  transform: rotate(45deg);
+}
+
+/* ---------- Motion (only when the visitor has not asked for less) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .dot::after {
+    animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+  .film-hint-line {
+    animation: hint 1.8s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+  }
+  .reveal-on [data-reveal] {
+    opacity: 0;
+    transform: translateY(1.5rem);
+    transition:
+      opacity 0.9s cubic-bezier(0.2, 0.8, 0.2, 1),
+      transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition-delay: calc(var(--i, 0) * 70ms);
+  }
+  .reveal-on [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  @keyframes ping {
+    to {
+      transform: scale(3.2);
+      opacity: 0;
+    }
+  }
+  @keyframes hint {
+    0% {
+      transform: scaleY(0);
+    }
+    55% {
+      transform: scaleY(1);
+      transform-origin: top;
+    }
+    56% {
+      transform-origin: bottom;
+    }
+    100% {
+      transform: scaleY(0);
+      transform-origin: bottom;
+    }
+  }
+}
+
+/* ---------- Reduced motion: one still picture, then the steps as a plain list ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .film {
+    height: auto;
+  }
+  .film-stage {
+    position: relative;
+    height: auto;
+    overflow: visible;
+  }
+  .film-canvas,
+  .film-shade {
+    inset: 0 0 auto 0;
+    height: 100svh;
+  }
+  .film-caption {
+    position: relative;
+    inset: auto;
+  }
+  .film-hero {
+    min-height: 100svh;
+  }
+  .film-chapters {
+    display: grid;
+    gap: 3rem;
+    width: 100%;
+    max-width: 82rem;
+    margin-inline: auto;
+    padding: 5rem 1.25rem;
+    background: var(--color-night);
+  }
+  .film-chapter > .wrap {
+    padding-inline: 0;
+  }
+  @media (min-width: 768px) {
+    .film-chapters {
+      padding-inline: 2.5rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .film-chapters {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .film-chapter {
+    opacity: 1;
+    visibility: visible;
+    padding-bottom: 0;
+  }
+  .film-hint,
+  .film-progress {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   The film made from the generated clips (components/reel)
+   ========================================================================== */
+.reel {
+  position: relative;
+  height: 700svh;
+}
+.reel-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--color-night);
+}
+/* wide screens: the picture fills the screen */
+.reel-frame {
+  position: absolute;
+  inset: 0;
+}
+.reel-poster,
+.reel-canvas,
+.reel-dip {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.reel-poster {
+  object-fit: cover;
+  object-position: 37% 55%;
+}
+.reel-dip {
+  background: var(--color-night);
+  opacity: 0;
+  pointer-events: none;
+}
+.reel-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgb(4 6 12 / 0.72) 0%, rgb(4 6 12 / 0.3) 26%, transparent 44%),
+    linear-gradient(0deg, rgb(4 6 12 / 0.9) 0%, rgb(4 6 12 / 0.55) 22%, transparent 44%);
+}
+
+.reel-caption {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+.reel-caption > .wrap > * {
+  pointer-events: auto;
+}
+/* headline at the top, call buttons at the bottom, the truck between them */
+.reel-hero-inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: 7rem;
+  padding-bottom: 4rem;
+}
+.reel-chapter {
+  align-items: flex-end;
+  padding-bottom: 4rem;
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* tall screens (phones, upright tablets): the picture on top, the words below */
+@media (max-aspect-ratio: 5/4) {
+  .reel-frame {
+    inset: 4.5rem 0 auto 0;
+    height: min(52svh, 97vw);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 10%, #000 78%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 10%, #000 78%, transparent 100%);
+  }
+  .reel-shade {
+    background: linear-gradient(0deg, rgb(4 6 12 / 0.95) 0%, rgb(4 6 12 / 0.7) 34%, transparent 56%);
+  }
+  .reel-hero-inner {
+    justify-content: flex-end;
+    gap: 1.25rem;
+    padding-top: 0;
+    padding-bottom: 3rem;
+  }
+  .reel-chapter {
+    padding-bottom: 3rem;
+  }
+  .reel .film-hint {
+    display: none;
+  }
+}
+
+/* reduced motion: one still picture, then everything as plain text */
+@media (prefers-reduced-motion: reduce) {
+  .reel {
+    height: auto;
+  }
+  .reel-stage {
+    position: relative;
+    height: auto;
+    overflow: visible;
+  }
+  .reel-frame {
+    position: relative;
+    inset: auto;
+    height: 62svh;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .reel-canvas,
+  .reel-shade {
+    display: none;
+  }
+  .reel-caption {
+    position: relative;
+    inset: auto;
+  }
+  .reel-hero-inner {
+    gap: 2rem;
+    padding-top: 3rem;
+    padding-bottom: 1rem;
+  }
+  .reel-chapters {
+    display: grid;
+    gap: 3rem;
+    width: 100%;
+    max-width: 82rem;
+    margin-inline: auto;
+    padding: 4rem 1.25rem 5rem;
+  }
+  .reel-chapter {
+    opacity: 1;
+    visibility: visible;
+    padding-bottom: 0;
+  }
+  .reel-chapter > .wrap {
+    padding-inline: 0;
+  }
+  @media (min-width: 768px) {
+    .reel-chapters {
+      padding-inline: 2.5rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .reel-chapters {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
 }
