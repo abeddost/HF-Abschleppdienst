@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Block, Section } from "@/content/blocks";
+import { JumpStartScrolly, TriangleScrolly } from "./Scrolly";
 
 /** [label](/path) links and **bold** inside a text */
 export function Inline({ text }: { text: string }) {
@@ -56,6 +57,7 @@ function BlockView({ block }: { block: Block }) {
         ))}
       </ol>
     );
+  if ("widget" in block) return block.widget === "jumpstart" ? <JumpStartScrolly /> : <TriangleScrolly />;
   return (
     <p className="prose-note">
       <Inline text={block.note} />

@@ -57,6 +57,7 @@ export const guides: Guide[] = [
           {
             p: "Gehen Sie hinter der Leitplanke oder ganz am Rand entgegen der Fahrtrichtung und halten Sie das Warndreieck dabei vor sich. So werden Sie schon auf dem Weg gesehen. Auf der Autobahn gehört es mindestens 150 Meter hinter das Fahrzeug, vor einer Kurve oder Kuppe deutlich weiter, damit es rechtzeitig zu sehen ist.",
           },
+          { widget: "triangle" },
           {
             p: "**Ein Trick zum Abschätzen:** Die weißen Leitpfosten am Rand stehen auf der Autobahn in der Regel 50 Meter auseinander. Drei Abstände entsprechen also etwa 150 Metern.",
           },
@@ -207,6 +208,7 @@ export const guides: Guide[] = [
       {
         h: "Die Kabel in dieser Reihenfolge anschließen",
         blocks: [
+          { widget: "jumpstart" },
           {
             steps: [
               "Rotes Kabel an den Pluspol (+) der leeren Batterie.",

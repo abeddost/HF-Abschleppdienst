@@ -1296,3 +1296,326 @@ html[data-callbar] .callbar {
     transform: translateY(-2px) rotate(-1deg);
   }
 }
+
+/* ==========================================================================
+   Scroll-driven explainers in the guides (components/content/Scrolly.tsx)
+   ========================================================================== */
+@layer components {
+  .scrolly {
+    position: relative;
+    height: 230vh; /* scrolling through this box plays the drawing */
+  }
+  .scrolly-stage {
+    position: sticky;
+    top: max(5.5rem, calc(50vh - 16rem));
+    overflow: hidden;
+    border-radius: 1.125rem;
+    background: var(--color-navy);
+    color: var(--color-paper);
+    box-shadow: 0 24px 50px -30px rgb(20 35 61 / 0.6);
+  }
+  .scrolly-still {
+    height: auto;
+  }
+  .scrolly-still .scrolly-stage {
+    position: relative;
+    top: 0;
+  }
+  .scrolly-art {
+    padding: 1rem 1rem 0;
+  }
+  .sv {
+    display: block;
+    width: 100%;
+    height: auto;
+    font-family: var(--font-sans);
+  }
+  .scrolly-caption {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 3.5rem;
+    padding: 0.5rem 1.25rem 1rem;
+    font-size: var(--text-body);
+    font-weight: 500;
+    line-height: 1.35;
+  }
+  .scrolly-step {
+    flex: none;
+    border-radius: 999px;
+    background: var(--color-signal);
+    padding: 0.2rem 0.6rem;
+    color: var(--color-navy);
+    font-size: var(--text-label);
+    font-weight: 700;
+  }
+  .scrolly-bar {
+    height: 4px;
+    background: color-mix(in srgb, var(--color-paper) 12%, transparent);
+  }
+  .scrolly-bar span {
+    display: block;
+    height: 100%;
+    background: var(--color-signal);
+    transform-origin: left;
+  }
+
+  /* drawing parts */
+  .sv-label {
+    fill: var(--color-paper);
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 600;
+  }
+  .sv-sub {
+    fill: color-mix(in srgb, var(--color-paper) 70%, transparent);
+    font-size: 14px;
+  }
+  .sv-big {
+    fill: var(--color-signal);
+    font-family: var(--font-display);
+    font-size: 44px;
+    font-weight: 600;
+  }
+  .sv-battery {
+    fill: #1b2536;
+    stroke: color-mix(in srgb, var(--color-paper) 25%, transparent);
+    stroke-width: 2;
+  }
+  .sv-glow {
+    fill: rgb(79 209 139 / 0.12);
+    stroke: rgb(79 209 139 / 0.55);
+    stroke-width: 2;
+  }
+  .sv-pole {
+    fill: var(--color-paper);
+    font-size: 26px;
+    font-weight: 700;
+  }
+  .sv-meter {
+    fill: rgb(255 255 255 / 0.08);
+  }
+  .sv-engine {
+    fill: #2c3547;
+  }
+  .sv-bolt {
+    fill: #aab3c4;
+    stroke: #14161c;
+    stroke-width: 3;
+  }
+  .sv-cable {
+    fill: none;
+    stroke-width: 9;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+  }
+  .sv-red {
+    stroke: #e0352b;
+  }
+  .sv-black {
+    stroke: #0c0e14;
+    filter: drop-shadow(0 0 1.5px rgb(255 255 255 / 0.45));
+  }
+  .sv-clamp {
+    transition:
+      opacity 0.25s ease,
+      transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1.4);
+  }
+  .sv-num {
+    fill: var(--color-signal);
+  }
+  .sv-num-text {
+    fill: var(--color-navy);
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .sv-fade {
+    transition: opacity 0.3s ease;
+  }
+  .sv-no {
+    fill: rgb(224 53 43 / 0.2);
+    stroke: #ff6a4a;
+    stroke-width: 2.5;
+  }
+  .sv-no-x {
+    stroke: #ff6a4a;
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+  .sv-warn {
+    fill: #ff8a6a;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .sv-ok {
+    fill: #2fa96a;
+  }
+  .sv-ok-tick {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .sv-verge {
+    fill: #22433a;
+  }
+  .sv-road {
+    fill: #283244;
+  }
+  .sv-dash {
+    stroke: rgb(232 236 246 / 0.6);
+    stroke-width: 4;
+    stroke-dasharray: 40 40;
+  }
+  .sv-edge {
+    stroke: rgb(232 236 246 / 0.55);
+    stroke-width: 3;
+  }
+  .sv-post {
+    fill: #d8dce6;
+  }
+  .sv-km {
+    fill: color-mix(in srgb, var(--color-paper) 45%, transparent);
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .sv-km-on {
+    fill: var(--color-signal);
+  }
+  .sv-car {
+    fill: #c0463a;
+  }
+  .sv-wheel {
+    fill: #0c0e14;
+    stroke: #6a7080;
+    stroke-width: 4;
+  }
+  .sv-hazard {
+    fill: rgb(255 154 26 / 0.35);
+  }
+  .sv-walker {
+    fill: none;
+    stroke: #0c0e14;
+    stroke-width: 7;
+    stroke-linecap: round;
+  }
+  .sv-walker circle {
+    fill: #0c0e14;
+    stroke: #b8c8ff;
+    stroke-width: 2;
+  }
+  .sv-vest {
+    fill: #ffc21a;
+    stroke: none;
+  }
+  .sv-rail {
+    fill: #9aa2b6;
+  }
+  .sv-rail-shadow {
+    fill: rgb(0 0 0 / 0.35);
+  }
+  .sv-triangle {
+    fill: none;
+    stroke: #ff4a3a;
+    stroke-width: 5;
+    stroke-linejoin: round;
+  }
+  .sv-triangle-set {
+    stroke-width: 6;
+  }
+  .sv-tri-glow {
+    fill: rgb(255 74 58 / 0.22);
+  }
+}
+
+/* ---------- the home map draws itself (AreaMap without highlight) ---------- */
+.map-dist {
+  fill: color-mix(in srgb, var(--color-signal) 85%, transparent);
+  font-size: 11px;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: var(--color-navy);
+  stroke-width: 4px;
+}
+.map-run-line {
+  fill: none;
+  stroke: rgb(255 194 26 / 0.35);
+  stroke-width: 1.5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.map-run-dot {
+  fill: var(--color-signal);
+  opacity: 0;
+}
+.map-ring-g {
+  transform-box: view-box;
+  transform-origin: 0 0;
+}
+.map-city {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* waiting to be revealed */
+  [data-reveal-on] [data-reveal]:not([data-shown]) .map-intro :is(.map-ring-g, .map-city, .map-run-line) {
+    opacity: 0;
+  }
+  /* revealed: rings, then a dot per city (nearest first), then the city */
+  [data-reveal-on] [data-reveal][data-shown] .map-intro .map-ring-g {
+    animation: map-ring-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(var(--d) * 0.15s);
+  }
+  [data-reveal-on] [data-reveal][data-shown] .map-intro .map-city-small {
+    animation: map-fade-in 0.6s ease both 0.5s;
+  }
+  [data-reveal-on] [data-reveal][data-shown] .map-intro .map-run-line {
+    animation: map-draw 0.9s ease-in-out both;
+    animation-delay: calc(0.7s + var(--i) * 0.35s);
+  }
+  [data-reveal-on] [data-reveal][data-shown] .map-intro .map-run-dot {
+    animation: map-run 0.9s ease-in-out both;
+    animation-delay: calc(0.7s + var(--i) * 0.35s);
+  }
+  [data-reveal-on] [data-reveal][data-shown] .map-intro .map-city:not(.map-city-small) {
+    animation: map-pop 0.5s cubic-bezier(0.2, 0.8, 0.2, 1.4) both;
+    animation-delay: calc(1.5s + var(--i) * 0.35s);
+  }
+  @keyframes map-ring-in {
+    from {
+      transform: scale(0);
+      opacity: 0;
+    }
+  }
+  @keyframes map-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes map-draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+  @keyframes map-run {
+    0% {
+      transform: translate(0, 0);
+      opacity: 1;
+    }
+    85% {
+      opacity: 1;
+    }
+    100% {
+      transform: translate(var(--x), var(--y));
+      opacity: 0;
+    }
+  }
+  @keyframes map-pop {
+    from {
+      transform: scale(0.4);
+      opacity: 0;
+    }
+  }
+}

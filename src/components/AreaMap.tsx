@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { site } from "@/lib/site";
 import { BASE, PLACES, distanceKm } from "@/lib/places";
 
@@ -6,7 +7,11 @@ import { BASE, PLACES, distanceKm } from "@/lib/places";
  * 1 km = 7 units, the base (Bodenheim) at 0,0, north up, rings at 10/20/30 km.
  * Cities with their own page link to it. `highlight` marks one city and draws
  * the straight line from the base with its distance.
+ * Without `highlight` (home page) the map draws itself once it scrolls into
+ * view: rings spread out, then a dot runs to each big city, nearest first.
+ * The animation hangs on the page's reveal system (data-reveal / data-shown).
  */
+const vars = (o: Record<string, string | number>) => o as CSSProperties;
 const KM = 7;
 const KM_PER_LON = 71.7; // at about 50° north
 const KM_PER_LAT = 111.2;
@@ -32,10 +37,16 @@ export function AreaMap({ highlight }: { highlight?: string }) {
     .filter((name) => PLACES[name])
     .map((name) => ({ name, ...PLACES[name], ...project(PLACES[name].lat, PLACES[name].lon) }));
   const hi = highlight ? towns.find((t) => t.name === highlight) : undefined;
+  // big cities, nearest first: the order the dots run in
+  const order = towns
+    .filter((t) => t.slug)
+    .sort((a, b) => distanceKm(a.lat, a.lon) - distanceKm(b.lat, b.lon))
+    .map((t) => t.name);
 
   return (
     <figure className="area-map">
       <svg
+        className={hi ? undefined : "map-intro"}
         viewBox="-250 -250 500 500"
         role="img"
         aria-label={
@@ -52,8 +63,8 @@ export function AreaMap({ highlight }: { highlight?: string }) {
         </defs>
 
         <circle r="235" fill="url(#map-glow)" />
-        {[10, 20, 30].map((r) => (
-          <g key={r}>
+        {[10, 20, 30].map((r, i) => (
+          <g key={r} className="map-ring-g" style={vars({ "--d": i })}>
             <circle r={r * KM} className="map-ring" />
             <text x={-r * KM} y="4" className="map-ring-label">
               {r} km
@@ -79,9 +90,22 @@ export function AreaMap({ highlight }: { highlight?: string }) {
           </g>
         ) : null}
 
+        {!hi
+          ? order.map((name, i) => {
+              const t = towns.find((x) => x.name === name)!;
+              return (
+                <g key={name} className="map-run" style={vars({ "--i": i, "--x": `${t.x}px`, "--y": `${t.y}px` })}>
+                  <line x1="0" y1="0" x2={t.x} y2={t.y} pathLength={1} className="map-run-line" />
+                  <circle r="5" className="map-run-dot" />
+                </g>
+              );
+            })
+          : null}
+
         {towns.map((t) => {
           const big = !!t.slug;
           const on = hi?.name === t.name;
+          const i = order.indexOf(t.name);
           const label = (
             <text
               x={t.side === "left" ? t.x - 10 : t.x + 10}
@@ -93,9 +117,19 @@ export function AreaMap({ highlight }: { highlight?: string }) {
             </text>
           );
           return (
-            <g key={t.name}>
+            <g key={t.name} className={big ? "map-city" : "map-city map-city-small"} style={vars({ "--i": Math.max(0, i) })}>
               <circle cx={t.x} cy={t.y} r={on ? 7 : big ? 5 : 3.5} className={on ? "map-town map-town-on" : "map-town"} />
               {t.slug && !on ? <a href={`/abschleppdienst/${t.slug}`}>{label}</a> : label}
+              {big && !hi ? (
+                <text
+                  x={t.side === "left" ? t.x - 10 : t.x + 10}
+                  y={t.y + 19}
+                  textAnchor={t.side === "left" ? "end" : "start"}
+                  className="map-dist"
+                >
+                  {Math.round(distanceKm(t.lat, t.lon))} km
+                </text>
+              ) : null}
             </g>
           );
         })}

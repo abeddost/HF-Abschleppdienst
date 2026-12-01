@@ -6,7 +6,9 @@ export type Block =
   | { p: string }
   | { list: string[] }
   | { steps: string[] }
-  | { note: string };
+  | { note: string }
+  /** a scroll-driven explainer (components/content/Scrolly.tsx) */
+  | { widget: "jumpstart" | "triangle" };
 
 export type Section = { h: string; blocks: Block[] };
 
