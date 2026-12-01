@@ -19,18 +19,20 @@ export const site = {
       : "http://localhost:3000"),
 
   city: "Bodenheim",
-  // PLATZHALTER: Einsatzradius und Orte bitte bestätigen (Vorschlag: Nachbarorte von Bodenheim)
+  // PLATZHALTER: Einsatzradius bitte bestätigen. Städte mit eigener Seite: siehe lib/places.ts
   radiusKm: 50,
   towns: [
     "Bodenheim",
     "Mainz",
-    "Nackenheim",
-    "Laubenheim",
-    "Gau-Bischofsheim",
-    "Harxheim",
-    "Lörzweiler",
+    "Wiesbaden",
+    "Frankfurt am Main",
+    "Darmstadt",
+    "Rüsselsheim am Main",
+    "Ingelheim am Rhein",
+    "Groß-Gerau",
     "Nierstein",
     "Oppenheim",
+    "Nackenheim",
   ],
 
   phoneDisplay: "0176 62878366",

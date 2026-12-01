@@ -1,11 +1,13 @@
 import Link from "next/link";
+import { cities } from "@/content/cities";
+import { guides } from "@/content/guides";
 import { site, telLink } from "@/lib/site";
 
 export function Footer() {
   return (
     <footer className="site-footer overflow-hidden bg-navy-deep text-paper">
       <div className="wrap py-14 md:py-16">
-        <div className="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]">
+        <div className="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.6fr)_repeat(4,minmax(0,1fr))]">
           <div>
             <p className="text-h3 max-w-[18ch] font-display">
               Abschleppen, Pannenhilfe, Bergung.
@@ -36,6 +38,32 @@ export function Footer() {
               </p>
             </address>
           </div>
+
+          <nav aria-label="Einsatzgebiet">
+            <h2 className="label font-sans text-paper/60">Einsatzgebiet</h2>
+            <ul className="text-body mt-3 text-paper/85">
+              {cities.map((c) => (
+                <li key={c.slug}>
+                  <Link href={`/abschleppdienst/${c.slug}`} className="hover:text-signal">
+                    {c.name.replace(/ am (Main|Rhein)$/, "")}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-label="Ratgeber">
+            <h2 className="label font-sans text-paper/60">Ratgeber</h2>
+            <ul className="text-body mt-3 text-paper/85">
+              {guides.map((g) => (
+                <li key={g.slug}>
+                  <Link href={`/ratgeber/${g.slug}`} className="hover:text-signal">
+                    {g.short}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
           <nav aria-label="Fußnavigation">
             <h2 className="label font-sans text-paper/60">Seiten</h2>

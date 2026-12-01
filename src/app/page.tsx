@@ -1,59 +1,23 @@
+import type { Metadata } from "next";
 import { Reel } from "@/components/reel/Reel";
 import { Area, CallCta, Faq, Services, Steps } from "@/components/Sections";
-import { faqs, services, site } from "@/lib/site";
+import { faqs } from "@/lib/site";
+import { abs, businessJsonLd, faqJsonLd } from "@/lib/seo";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 const jsonLd = [
+  businessJsonLd(),
   {
     "@context": "https://schema.org",
-    "@type": "AutomotiveBusiness",
-    name: site.name,
-    url: site.url,
-    telephone: site.phoneHref,
-    email: site.email,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: site.street,
-      postalCode: site.zip,
-      addressLocality: site.city,
-      addressCountry: "DE",
-    },
-    areaServed: site.towns.map((name) => ({ "@type": "City", name })),
-    ...(site.open24h
-      ? {
-          openingHoursSpecification: {
-            "@type": "OpeningHoursSpecification",
-            dayOfWeek: [
-              "Monday",
-              "Tuesday",
-              "Wednesday",
-              "Thursday",
-              "Friday",
-              "Saturday",
-              "Sunday",
-            ],
-            opens: "00:00",
-            closes: "23:59",
-          },
-        }
-      : {}),
-    makesOffer: services.map((service) => ({
-      "@type": "Offer",
-      itemOffered: {
-        "@type": "Service",
-        name: service.title,
-        description: service.text,
-      },
-    })),
+    "@type": "WebSite",
+    name: "HF Abschleppdienst",
+    url: abs("/"),
+    inLanguage: "de-DE",
   },
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((item) => ({
-      "@type": "Question",
-      name: item.q,
-      acceptedAnswer: { "@type": "Answer", text: item.a },
-    })),
-  },
+  faqJsonLd(faqs),
 ];
 
 export default function Home() {

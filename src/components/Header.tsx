@@ -7,6 +7,7 @@ const nav = [
   { href: "/#leistungen", label: "Leistungen" },
   { href: "/#einsatzgebiet", label: "Einsatzgebiet" },
   { href: "/#fragen", label: "Fragen" },
+  { href: "/ratgeber", label: "Ratgeber" },
   { href: "/#kontakt", label: "Kontakt" },
 ];
 

@@ -1,105 +1,120 @@
 import { site } from "@/lib/site";
+import { BASE, PLACES, distanceKm } from "@/lib/places";
 
 /*
- * A small map of the area around the base, drawn to scale from real
- * coordinates. 1 km = 20 units, the base sits at 0,0, north is up.
- * Towns in site.towns without coordinates here are simply not drawn.
+ * A small map of the service area, drawn to scale from real coordinates:
+ * 1 km = 7 units, the base (Bodenheim) at 0,0, north up, rings at 10/20/30 km.
+ * Cities with their own page link to it. `highlight` marks one city and draws
+ * the straight line from the base with its distance.
  */
-const BASE = { lat: 49.935, lon: 8.32 };
-const KM = 20;
+const KM = 7;
 const KM_PER_LON = 71.7; // at about 50° north
 const KM_PER_LAT = 111.2;
-
-const COORDS: Record<string, { lat: number; lon: number; side?: "left" }> = {
-  Mainz: { lat: 49.999, lon: 8.273, side: "left" },
-  Laubenheim: { lat: 49.963, lon: 8.303, side: "left" },
-  Nackenheim: { lat: 49.915, lon: 8.339 },
-  "Gau-Bischofsheim": { lat: 49.917, lon: 8.276, side: "left" },
-  Harxheim: { lat: 49.906, lon: 8.255, side: "left" },
-  Lörzweiler: { lat: 49.896, lon: 8.295 },
-  Nierstein: { lat: 49.87, lon: 8.338 },
-  Oppenheim: { lat: 49.856, lon: 8.36 },
-};
 
 const project = (lat: number, lon: number) => ({
   x: (lon - BASE.lon) * KM_PER_LON * KM,
   y: (BASE.lat - lat) * KM_PER_LAT * KM,
 });
+const path = (pts: [number, number][]) => pts.map(([x, y]) => `${x * KM},${y * KM}`).join(" ");
 
-// the Rhine, roughly, from Oppenheim in the south to Mainz in the north (km)
-const RHINE = [
-  [5.2, 11],
-  [4.2, 8.6],
-  [2.9, 6.2],
-  [2.5, 3.4],
-  [2.1, 0.6],
-  [1.1, -2.2],
-  [-0.4, -4.8],
-  [-1.6, -6.8],
-  [-2.6, -8.8],
-  [-3.8, -11],
-]
-  .map(([x, y]) => `${x * KM},${y * KM}`)
-  .join(" ");
+// the rivers, roughly, in km from the base (x east, y south)
+const RHINE = path([
+  [6, 24], [4.4, 14], [3.4, 8.6], [2.3, 5], [2.3, 2], [1.6, -1], [0.5, -3.5], [-1, -5.6],
+  [-2.2, -7.6], [-4.7, -11.2], [-8.6, -11.8], [-14.3, -10.6], [-18.6, -7.4], [-26, -6.6], [-34, -6],
+]);
+const MAIN = path([
+  [36, -17.8], [30, -18.6], [25.8, -18.9], [20, -17.6], [16.1, -17.6], [15.1, -14.5],
+  [12, -10.6], [9.7, -8.3], [6.5, -7.3], [2.9, -7.4], [-0.7, -7.3], [-2.2, -7.6],
+]);
 
-export function AreaMap() {
+export function AreaMap({ highlight }: { highlight?: string }) {
   const towns = site.towns
-    .filter((name) => COORDS[name])
-    .map((name) => ({ name, ...COORDS[name], ...project(COORDS[name].lat, COORDS[name].lon) }));
+    .filter((name) => PLACES[name])
+    .map((name) => ({ name, ...PLACES[name], ...project(PLACES[name].lat, PLACES[name].lon) }));
+  const hi = highlight ? towns.find((t) => t.name === highlight) : undefined;
 
   return (
     <figure className="area-map">
       <svg
-        viewBox="-230 -230 460 460"
+        viewBox="-250 -250 500 500"
         role="img"
-        aria-label={`Karte: ${site.city} und die Orte im Umkreis von 10 Kilometern`}
+        aria-label={
+          hi
+            ? `Karte: ${hi.name} liegt ${Math.round(distanceKm(hi.lat, hi.lon))} km Luftlinie von ${site.city} entfernt`
+            : `Karte: ${site.city} und die Städte im Umkreis von 30 Kilometern`
+        }
       >
         <defs>
           <radialGradient id="map-glow">
-            <stop offset="0" stopColor="var(--color-signal)" stopOpacity="0.22" />
+            <stop offset="0" stopColor="var(--color-signal)" stopOpacity="0.2" />
             <stop offset="1" stopColor="var(--color-signal)" stopOpacity="0" />
           </radialGradient>
         </defs>
 
-        <circle r="210" fill="url(#map-glow)" />
-        <circle r={10 * KM} className="map-ring" />
-        <circle r={5 * KM} className="map-ring" />
-        <text x={-10 * KM} y="4" className="map-ring-label">10 km</text>
-        <text x={-5 * KM} y="4" className="map-ring-label">5 km</text>
-
-        <polyline points={RHINE} className="map-river" />
-        <text x="74" y="122" className="map-river-label" transform="rotate(-80 74 122)">
-          Rhein
-        </text>
-
-        {towns.map((t) => (
-          <g key={t.name}>
-            <circle cx={t.x} cy={t.y} r={t.name === "Mainz" ? 5 : 3.5} className="map-town" />
-            <text
-              x={t.side === "left" ? t.x - 9 : t.x + 9}
-              y={t.y + 4.5}
-              textAnchor={t.side === "left" ? "end" : "start"}
-              className="map-label"
-            >
-              {t.name}
+        <circle r="235" fill="url(#map-glow)" />
+        {[10, 20, 30].map((r) => (
+          <g key={r}>
+            <circle r={r * KM} className="map-ring" />
+            <text x={-r * KM} y="4" className="map-ring-label">
+              {r} km
             </text>
           </g>
         ))}
 
+        <polyline points={RHINE} className="map-river" />
+        <polyline points={MAIN} className="map-river map-river-small" />
+        <text x="40" y="130" className="map-river-label" transform="rotate(-80 40 130)">
+          Rhein
+        </text>
+        <text x="72" y="-62" className="map-river-label" transform="rotate(-20 72 -62)">
+          Main
+        </text>
+
+        {hi ? (
+          <g className="map-route">
+            <line x1="0" y1="0" x2={hi.x} y2={hi.y} />
+            <text x={hi.x / 2 + 8} y={hi.y / 2 - 6}>
+              {Math.round(distanceKm(hi.lat, hi.lon))} km
+            </text>
+          </g>
+        ) : null}
+
+        {towns.map((t) => {
+          const big = !!t.slug;
+          const on = hi?.name === t.name;
+          const label = (
+            <text
+              x={t.side === "left" ? t.x - 10 : t.x + 10}
+              y={t.y + 4.5}
+              textAnchor={t.side === "left" ? "end" : "start"}
+              className={on ? "map-label map-label-on" : big ? "map-label map-label-big" : "map-label"}
+            >
+              {t.label}
+            </text>
+          );
+          return (
+            <g key={t.name}>
+              <circle cx={t.x} cy={t.y} r={on ? 7 : big ? 5 : 3.5} className={on ? "map-town map-town-on" : "map-town"} />
+              {t.slug && !on ? <a href={`/abschleppdienst/${t.slug}`}>{label}</a> : label}
+            </g>
+          );
+        })}
+
         <circle r="16" className="map-pulse" />
         <circle r="7" className="map-base" />
-        <text x="14" y="-12" className="map-base-label">
+        <text x="12" y="31" className="map-base-label">
           {site.city}
         </text>
 
-        <g transform="translate(196 -196)" className="map-north">
+        <g transform="translate(222 -222)" className="map-north">
           <path d="M0 -14 6 4 0 0 -6 4z" />
           <text y="20">N</text>
         </g>
       </svg>
       <figcaption className="text-small mt-3 text-paper/60">
-        Unser Standort und die Orte in der Nähe. Wir fahren bis zu{" "}
-        {site.radiusKm} km weit.
+        {hi
+          ? `Luftlinie von unserem Standort in ${site.city} nach ${hi.name}. Die Fahrstrecke ist länger.`
+          : `Luftlinie ab ${site.city}. Wir fahren bis zu ${site.radiusKm} km weit.`}
       </figcaption>
     </figure>
   );

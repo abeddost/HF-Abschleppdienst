@@ -1,4 +1,7 @@
 import type { CSSProperties } from "react";
+import Link from "next/link";
+import { guides } from "@/content/guides";
+import { PLACES } from "@/lib/places";
 import {
   faqs,
   promises,
@@ -161,15 +164,26 @@ export function Area() {
               {site.city} und {site.radiusKm} km drumherum.
             </h2>
             <p className="text-lead measure mt-5 text-paper/75" data-reveal>
-              Wir sind in {site.city} zu Hause und in der ganzen Region
-              unterwegs. Ihr Ort steht nicht dabei? Rufen Sie trotzdem an.
+              Wir sind in {site.city} zu Hause und im ganzen Rhein-Main-Gebiet
+              unterwegs: von Mainz und Wiesbaden bis Frankfurt, Darmstadt und
+              Rüsselsheim. Ihr Ort steht nicht dabei? Rufen Sie trotzdem an.
             </p>
             <ul className="mt-9 flex flex-wrap items-center gap-2.5" data-reveal aria-label="Orte im Einsatzgebiet">
-              {site.towns.map((town, i) => (
-                <li key={town} className={i === 0 ? "ortsschild ortsschild-main" : "ortsschild"}>
-                  {town}
-                </li>
-              ))}
+              {site.towns.map((town, i) => {
+                const slug = PLACES[town]?.slug;
+                const cls = i === 0 ? "ortsschild ortsschild-main" : "ortsschild";
+                return (
+                  <li key={town}>
+                    {slug ? (
+                      <Link href={`/abschleppdienst/${slug}`} className={`${cls} ortsschild-link`}>
+                        {town}
+                      </Link>
+                    ) : (
+                      <span className={cls}>{town}</span>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           </div>
 
@@ -232,6 +246,25 @@ export function Faq() {
               </details>
             ))}
           </div>
+        </div>
+
+        <div className="mt-16 border-t border-navy/15 pt-10" data-reveal>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <h3 className="text-h3">Mehr im Ratgeber</h3>
+            <Link href="/ratgeber" className="prose-link text-body">
+              Alle Ratgeber
+            </Link>
+          </div>
+          <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {guides.map((g) => (
+              <li key={g.slug}>
+                <Link href={`/ratgeber/${g.slug}`} className="card guide-link block h-full p-5">
+                  <span className="font-display text-body block font-semibold">{g.short}</span>
+                  <span className="text-small mt-1 block text-navy/65">{g.h1}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

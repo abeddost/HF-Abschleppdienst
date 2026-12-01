@@ -18,25 +18,22 @@ const body = Instrument_Sans({
   subsets: ["latin"],
 });
 
-const description = `${site.name} in ${site.city}: Abschleppdienst, Pannenhilfe und Unfallbergung${
-  site.open24h ? " rund um die Uhr" : ""
+const description = `Abschleppdienst und Pannenhilfe aus ${site.city} für Mainz, Wiesbaden, Frankfurt, Darmstadt und Rüsselsheim${
+  site.open24h ? ", rund um die Uhr" : ""
 }. Ein Anruf genügt: ${site.phoneDisplay}.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} ${site.city} | Abschleppdienst & Pannenhilfe${
-      site.open24h ? " 24h" : ""
-    }`,
+    default: `Abschleppdienst ${site.city} & Rhein-Main | ${site.name}`,
     template: `%s | ${site.name}`,
   },
   description,
-  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "de_DE",
     siteName: site.name,
-    title: `${site.name} ${site.city}`,
+    title: `Abschleppdienst ${site.city} & Rhein-Main | ${site.name}`,
     description,
     url: "/",
   },

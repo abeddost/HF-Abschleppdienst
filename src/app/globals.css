@@ -873,6 +873,41 @@ html:not([data-past-film]) body:has(.reel) .site-header {
   .map-town {
     fill: var(--color-paper);
   }
+  .map-town-on {
+    fill: var(--color-signal);
+    stroke: var(--color-navy);
+    stroke-width: 2.5;
+  }
+  .map-river-small {
+    stroke-width: 6;
+  }
+  .map-label-big {
+    font-weight: 600;
+    fill: var(--color-paper);
+  }
+  .map-label-on {
+    font-weight: 700;
+    font-size: 15px;
+    fill: var(--color-signal);
+  }
+  .area-map a:hover .map-label,
+  .area-map a:focus-visible .map-label {
+    fill: var(--color-signal);
+    text-decoration: underline;
+  }
+  .map-route line {
+    stroke: var(--color-signal);
+    stroke-width: 2;
+    stroke-dasharray: 6 6;
+  }
+  .map-route text {
+    fill: var(--color-signal);
+    font-size: 13px;
+    font-weight: 700;
+    paint-order: stroke;
+    stroke: var(--color-navy);
+    stroke-width: 5px;
+  }
   .map-label {
     fill: rgb(246 245 241 / 0.85);
     font-size: 13px;
@@ -1144,5 +1179,120 @@ html[data-callbar] .callbar {
 @media (min-width: 768px) {
   .callbar {
     display: none;
+  }
+}
+
+/* ==========================================================================
+   Long-form pages: city pages and guides
+   ========================================================================== */
+@layer components {
+  .prose {
+    display: grid;
+    gap: 2.75rem;
+    max-width: 68ch;
+  }
+  .prose section {
+    display: grid;
+    gap: 1rem;
+  }
+  .prose h2 {
+    font-size: var(--text-h3);
+    line-height: var(--text-h3--line-height);
+    letter-spacing: var(--text-h3--letter-spacing);
+    font-weight: 600;
+  }
+  .prose p,
+  .prose li {
+    font-size: var(--text-body);
+    line-height: 1.7;
+    color: color-mix(in srgb, var(--color-navy) 82%, transparent);
+  }
+  .prose strong {
+    color: var(--color-navy);
+    font-weight: 600;
+  }
+  .prose-list {
+    display: grid;
+    gap: 0.6rem;
+  }
+  .prose-list li {
+    position: relative;
+    padding-left: 1.4rem;
+  }
+  .prose-list li::before {
+    content: "";
+    position: absolute;
+    top: 0.62em;
+    left: 0.2rem;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: var(--color-signal);
+  }
+  .prose-steps {
+    display: grid;
+    gap: 0.85rem;
+    counter-reset: step;
+  }
+  .prose-steps li {
+    position: relative;
+    min-height: 2rem;
+    padding-left: 2.9rem;
+    counter-increment: step;
+  }
+  .prose-steps li::before {
+    content: counter(step);
+    position: absolute;
+    top: -0.05rem;
+    left: 0;
+    display: grid;
+    width: 2rem;
+    height: 2rem;
+    place-items: center;
+    border-radius: 999px;
+    background: var(--color-signal);
+    color: var(--color-navy);
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+  .prose-note {
+    border-left: 3px solid var(--color-signal);
+    padding-left: 1rem;
+    font-size: var(--text-small) !important;
+  }
+  .prose-link {
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: var(--color-signal);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+    transition: text-decoration-color 0.2s ease;
+  }
+  .prose-link:hover {
+    text-decoration-color: var(--color-navy);
+  }
+  .content-aside {
+    display: grid;
+    gap: 1rem;
+  }
+  .guide-link {
+    transition:
+      transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+      border-color 0.3s ease;
+  }
+  .guide-link:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-signal);
+  }
+  /* place-name signs that lead to a city page */
+  .ortsschild {
+    display: inline-block;
+  }
+  .ortsschild-link {
+    transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .ortsschild-link:hover {
+    transform: translateY(-2px) rotate(-1deg);
   }
 }
